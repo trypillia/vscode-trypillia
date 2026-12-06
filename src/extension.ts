@@ -1,5 +1,4 @@
-import * as path from 'path';
-import { workspace, ExtensionContext } from 'vscode';
+import { workspace } from 'vscode';
 
 import {
   LanguageClient,
@@ -9,9 +8,10 @@ import {
 
 let client: LanguageClient;
 
-export function activate(context: ExtensionContext) {
-  // Path to the trypillia-lsp executable
-  const serverCommand = path.join(context.extensionPath, '..', 'build', 'trypillia-lsp');
+export function activate() {
+  // Use the configured executable, or look up trypillia-lsp in PATH
+  const configuredPath = workspace.getConfiguration('trypillia').get<string>('serverPath', '').trim();
+  const serverCommand = configuredPath !== '' ? configuredPath : 'trypillia-lsp';
 
   const serverOptions: ServerOptions = {
     run: { command: serverCommand },
