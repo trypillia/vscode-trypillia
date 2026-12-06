@@ -1,4 +1,10 @@
+<div align="center">
+
+<img src="public/logo-squircle.svg" alt="Trypillia Programming Language" width="160" height="160" />
+
 # Trypillia VS Code Extension
+
+</div>
 
 This directory contains the source code for the Trypillia language VS Code extension. It provides integration with the language server (`trypillia-lsp`) and basic syntax highlighting.
 
