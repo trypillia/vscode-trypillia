@@ -12,11 +12,10 @@ let client: LanguageClient;
 export function activate(context: ExtensionContext) {
   // Path to the trypillia-lsp executable
   const serverCommand = path.join(context.extensionPath, '..', 'build', 'trypillia-lsp');
-  const docsPath = path.join(context.extensionPath, '..', 'src', 'lsp', 'native_docs.json');
 
   const serverOptions: ServerOptions = {
-    run: { command: serverCommand, args: ["--docs", docsPath] },
-    debug: { command: serverCommand, args: ["--docs", docsPath] }
+    run: { command: serverCommand },
+    debug: { command: serverCommand }
   };
 
   const clientOptions: LanguageClientOptions = {
