@@ -6,6 +6,8 @@
 
 *Language support for Trypillia in Visual Studio Code.*
 
+[![CI](https://github.com/trypillia/vscode-trypillia/actions/workflows/ci.yml/badge.svg)](https://github.com/trypillia/vscode-trypillia/actions/workflows/ci.yml)
+[![Release](https://github.com/trypillia/vscode-trypillia/actions/workflows/release.yml/badge.svg)](https://github.com/trypillia/vscode-trypillia/actions/workflows/release.yml)
 [![License: CSSM Unlimited License v2.0](https://img.shields.io/badge/License-CSSM%20Unlimited%20License%20v2.0-blue.svg?logo=opensourceinitiative)](LICENSE)
 
 [Features](#features) · [Directory Structure](#directory-structure) · [Development and Build](#development-and-build) · [LSP Integration](#lsp-integration) · [Contributing](#contributing)
