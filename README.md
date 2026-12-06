@@ -4,6 +4,8 @@
 
 # Trypillia VS Code Extension
 
+*Language support for Trypillia in Visual Studio Code.*
+
 </div>
 
 This directory contains the source code for the Trypillia language VS Code extension. It provides integration with the language server (`trypillia-lsp`) and basic syntax highlighting.
