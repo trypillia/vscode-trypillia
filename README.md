@@ -1,6 +1,26 @@
+<div align="center">
+
+<img src="public/logo-squircle.svg" alt="Trypillia Programming Language" width="160" height="160" />
+
 # Trypillia VS Code Extension
 
+*Language support for Trypillia in Visual Studio Code.*
+
+[![License: CSSM Unlimited License v2.0](https://img.shields.io/badge/License-CSSM%20Unlimited%20License%20v2.0-blue.svg?logo=opensourceinitiative)](LICENSE)
+
+[Features](#features) · [Directory Structure](#directory-structure) · [Development and Build](#development-and-build) · [LSP Integration](#lsp-integration) · [Contributing](#contributing)
+
+---
+
+</div>
+
 This directory contains the source code for the Trypillia language VS Code extension. It provides integration with the language server (`trypillia-lsp`) and basic syntax highlighting.
+
+## Features
+
+- **Syntax Highlighting**: TextMate grammar for `.try` files covering comments, strings with escape sequences, keywords, function names, numbers, and operators.
+- **Editing Support**: Line comments (`//`), bracket matching, and auto-closing and surrounding pairs for `{}`, `[]`, `()`, and `""`.
+- **Language Server Integration**: Connects to the Trypillia language server (`trypillia-lsp`) to provide semantic highlighting, autocompletion, signature help, and live error checking.
 
 ## Directory Structure
 
