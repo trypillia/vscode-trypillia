@@ -33,7 +33,18 @@
         "scopeName": "source.trypillia",
         "path": "./syntaxes/trypillia.tmLanguage.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Trypillia",
+      "properties": {
+        "trypillia.serverPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Path to the `trypillia-lsp` executable. Leave empty to use `trypillia-lsp` from your `PATH`. Reload the window after changing it."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
