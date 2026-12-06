@@ -1,102 +1,304 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "Trypillia",
+  "scopeName": "source.trypillia",
   "patterns": [
-    {
-      "include": "#comments"
-    },
-    {
-      "include": "#strings"
-    },
-    {
-      "include": "#keywords"
-    },
-    {
-      "include": "#functions"
-    },
-    {
-      "include": "#numbers"
-    },
-    {
-      "include": "#operators"
-    }
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#member-access" },
+    { "include": "#identifiers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
   ],
   "repository": {
     "comments": {
       "patterns": [
         {
-          "match": "//.*",
-          "name": "comment.line.double-slash.trypillia"
+          "name": "comment.line.double-slash.trypillia",
+          "begin": "//",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.trypillia" }
+          },
+          "end": "(?=$)"
         }
       ]
     },
+
     "strings": {
       "name": "string.quoted.double.trypillia",
       "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.trypillia" }
+      },
       "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.trypillia" }
+      },
       "patterns": [
         {
           "name": "constant.character.escape.trypillia",
-          "match": "\\\\."
+          "match": "\\\\(?:[nrtebfv0\\\\\"]|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2})"
         }
       ]
     },
+
+    "declarations": {
+      "patterns": [
+        { "include": "#declaration-namespace" },
+        { "include": "#declaration-use" },
+        { "include": "#declaration-class" },
+        { "include": "#declaration-interface" },
+        { "include": "#declaration-trait" },
+        { "include": "#declaration-function" }
+      ]
+    },
+
+    "declaration-namespace": {
+      "comment": "namespace Foo.Bar;",
+      "match": "\\b(namespace)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*(?:\\s*\\.\\s*[A-Za-z_][A-Za-z0-9_]*)*))?",
+      "captures": {
+        "1": { "name": "keyword.control.namespace.trypillia" },
+        "2": {
+          "name": "entity.name.namespace.trypillia",
+          "patterns": [
+            { "match": "\\.", "name": "punctuation.separator.namespace.trypillia" }
+          ]
+        }
+      }
+    },
+
+    "declaration-use": {
+      "comment": "use Foo.Bar.Baz;  /  use Foo.Bar.Baz as Alias;",
+      "match": "\\b(use)\\b(?:\\s+((?:[A-Za-z_][A-Za-z0-9_]*\\s*\\.\\s*)*)([A-Za-z_][A-Za-z0-9_]*))?(?:\\s+(as)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?)?",
+      "captures": {
+        "1": { "name": "keyword.control.import.trypillia" },
+        "2": {
+          "name": "entity.name.namespace.trypillia",
+          "patterns": [
+            { "match": "\\.", "name": "punctuation.separator.namespace.trypillia" }
+          ]
+        },
+        "3": { "name": "entity.name.type.class.trypillia" },
+        "4": { "name": "keyword.control.as.trypillia" },
+        "5": { "name": "entity.name.type.alias.trypillia" }
+      }
+    },
+
+    "declaration-class": {
+      "comment": "class Name < Parent implements Iface1, Iface2 { ... }",
+      "begin": "\\b(class)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.class.trypillia" },
+        "2": { "name": "entity.name.type.class.trypillia" }
+      },
+      "end": "(?=\\{|;)",
+      "patterns": [{ "include": "#type-header" }]
+    },
+
+    "declaration-interface": {
+      "comment": "interface Name < Parent1, Parent2 { ... }",
+      "begin": "\\b(interface)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.interface.trypillia" },
+        "2": { "name": "entity.name.type.interface.trypillia" }
+      },
+      "end": "(?=\\{|;)",
+      "patterns": [{ "include": "#type-header" }]
+    },
+
+    "declaration-trait": {
+      "comment": "trait Name < Parent1, Parent2 { ... }",
+      "begin": "\\b(trait)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.trait.trypillia" },
+        "2": { "name": "entity.name.type.trait.trypillia" }
+      },
+      "end": "(?=\\{|;)",
+      "patterns": [{ "include": "#type-header" }]
+    },
+
+    "type-header": {
+      "patterns": [
+        { "include": "#comments" },
+        { "match": "\\bimplements\\b", "name": "storage.modifier.implements.trypillia" },
+        { "match": "<", "name": "keyword.operator.inheritance.trypillia" },
+        { "match": ",", "name": "punctuation.separator.comma.trypillia" },
+        {
+          "match": "[A-Za-z_][A-Za-z0-9_]*",
+          "name": "entity.other.inherited-class.trypillia"
+        }
+      ]
+    },
+
+    "declaration-function": {
+      "comment": "fn name(...) { ... }  — anonymous 'fn(' falls through to #keywords",
+      "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.function.trypillia" },
+        "2": { "name": "entity.name.function.trypillia" }
+      }
+    },
+
     "keywords": {
       "patterns": [
         {
-          "name": "keyword.control.trypillia",
-          "match": "\\b(if|else|while|do|for|in|return|break|continue|switch|case|default)\\b"
+          "name": "keyword.control.import.trypillia",
+          "match": "\\b(import|load)\\b"
         },
         {
-          "name": "keyword.declaration.trypillia",
-          "match": "\\b(class|fn|let|const|abstract|interface|trait|implements)\\b"
+          "name": "keyword.control.as.trypillia",
+          "match": "\\bas\\b"
+        },
+        {
+          "name": "keyword.control.trypillia",
+          "match": "\\b(if|else|while|do|for|in|return|break|continue|switch|case|default|using)\\b"
+        },
+        {
+          "name": "storage.type.function.trypillia",
+          "match": "\\bfn\\b"
+        },
+        {
+          "name": "storage.type.class.trypillia",
+          "match": "\\b(class|interface|trait)\\b"
+        },
+        {
+          "name": "storage.type.variable.trypillia",
+          "match": "\\b(let|const)\\b"
         },
         {
           "name": "storage.modifier.trypillia",
-          "match": "\\b(public|private|protected|static|virtual|override)\\b"
+          "match": "\\b(abstract|public|private|protected|static|virtual|override|implements)\\b"
         },
         {
-          "name": "keyword.other.trypillia",
-          "match": "\\b(load|destroy|using)\\b"
+          "name": "keyword.other.destroy.trypillia",
+          "match": "\\bdestroy\\b"
         },
         {
-          "name": "constant.language.trypillia",
-          "match": "\\b(true|false|nil)\\b"
+          "name": "constant.language.boolean.trypillia",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.nil.trypillia",
+          "match": "\\bnil\\b"
         },
         {
           "name": "variable.language.trypillia",
           "match": "\\b(this|super)\\b"
-        },
-        {
-          "name": "support.function.trypillia",
-          "match": "\\b(print)\\b"
         }
       ]
     },
-    "functions": {
+
+    "builtins": {
       "patterns": [
         {
-          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
-          "name": "entity.name.function.trypillia"
+          "comment": "Global native functions (VM defineNative) and test-framework globals",
+          "name": "support.function.builtin.trypillia",
+          "match": "(?<![.\\w])(print|input|assert|assertEq|assertNeq|assertThrows|describe|fdescribe|it|fit|xit|before|after|beforeEach|afterEach)\\b(?=\\s*\\()"
+        },
+        {
+          "comment": "Global native classes",
+          "name": "support.class.builtin.trypillia",
+          "match": "(?<![.\\w])(Crypto|Error|FFI|FFIFunction|FFILibrary|FFIPointer|File|Http|Json|List|Map|Math|MockResult|OS|Promise|Random|Regex|Result|Socket|String|Terminal|Time|WeakRef|WebSocket|WebSocketServer|Worker)\\b"
         }
       ]
     },
+
     "numbers": {
       "patterns": [
         {
           "name": "constant.numeric.trypillia",
-          "match": "\\b\\d+(\\.\\d+)?\\b"
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
         }
       ]
     },
-    "operators": {
+
+    "member-access": {
       "patterns": [
         {
-          "name": "keyword.operator.trypillia",
-          "match": "(\\+|-|\\*|/|%|\\+\\+|--|\\+=|-=|\\*=|/=|==|=>|=|!=|<|<=|>|>=|::|&&|\\|\\||&|\\||\\^|~|<<|>>)"
+          "comment": "Foo::bar(...) / Foo::bar",
+          "match": "(::)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "keyword.operator.scope.trypillia" },
+            "2": { "name": "entity.name.function.member.trypillia" }
+          }
+        },
+        {
+          "match": "(::)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.operator.scope.trypillia" },
+            "2": { "name": "variable.other.property.static.trypillia" }
+          }
+        },
+        {
+          "comment": "obj.method(...)",
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "punctuation.accessor.trypillia" },
+            "2": { "name": "entity.name.function.member.trypillia" }
+          }
+        },
+        {
+          "comment": "obj.property",
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "punctuation.accessor.trypillia" },
+            "2": { "name": "variable.other.property.trypillia" }
+          }
         }
       ]
+    },
+
+    "identifiers": {
+      "patterns": [
+        {
+          "comment": "Free function call",
+          "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "name": "entity.name.function.trypillia"
+        },
+        {
+          "comment": "PascalCase call = constructor",
+          "match": "\\b([A-Z][A-Za-z0-9_]*)\\s*(?=\\()",
+          "name": "entity.name.type.class.trypillia"
+        },
+        {
+          "comment": "ALL_CAPS constant",
+          "match": "\\b[A-Z][A-Z0-9_]+\\b",
+          "name": "variable.other.constant.trypillia"
+        },
+        {
+          "comment": "PascalCase identifier = class-like name",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.trypillia"
+        }
+      ]
+    },
+
+    "operators": {
+      "patterns": [
+        { "match": "=>", "name": "storage.type.function.arrow.trypillia" },
+        { "match": "<<|>>|&(?!&)|\\|(?!\\|)|\\^|~", "name": "keyword.operator.bitwise.trypillia" },
+        { "match": "&&|\\|\\|", "name": "keyword.operator.logical.trypillia" },
+        { "match": "==|!=|<=|>=|<|>", "name": "keyword.operator.comparison.trypillia" },
+        { "match": "!", "name": "keyword.operator.logical.trypillia" },
+        { "match": "\\+\\+|--", "name": "keyword.operator.increment-decrement.trypillia" },
+        { "match": "\\+=|-=|\\*=|/=", "name": "keyword.operator.assignment.compound.trypillia" },
+        { "match": "=", "name": "keyword.operator.assignment.trypillia" },
+        { "match": "[+\\-*/%]", "name": "keyword.operator.arithmetic.trypillia" },
+        { "match": "\\?", "name": "keyword.operator.ternary.trypillia" }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        { "match": ";", "name": "punctuation.terminator.statement.trypillia" },
+        { "match": ",", "name": "punctuation.separator.comma.trypillia" },
+        { "match": ":", "name": "punctuation.separator.colon.trypillia" },
+        { "match": "\\.", "name": "punctuation.accessor.trypillia" }
+      ]
     }
-  },
-  "scopeName": "source.trypillia"
+  }
 }
