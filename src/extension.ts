@@ -22,7 +22,7 @@ export function activate(context: ExtensionContext) {
   const clientOptions: LanguageClientOptions = {
     documentSelector: [{ scheme: 'file', language: 'trypillia' }],
     synchronize: {
-      fileEvents: workspace.createFileSystemWatcher('**/.try')
+      fileEvents: workspace.createFileSystemWatcher('**/*.try')
     }
   };
 
