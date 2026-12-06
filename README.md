@@ -55,7 +55,12 @@ Node.js and `npm` are required to work with the extension. Follow these steps:
 
 ## LSP Integration
 
-The extension client is configured to spawn `trypillia-lsp` as a local process. Ensure that the language server binary (`trypillia-lsp`) is built and available in your system path (or configured via extension settings), otherwise diagnostics and autocomplete will not function.
+The extension client spawns `trypillia-lsp` as a local process. Build the language server from [trypillia-lsp](https://github.com/trypillia/trypillia-lsp) and make it available in one of two ways:
+
+- Add the `trypillia-lsp` binary to your `PATH`.
+- Set the `trypillia.serverPath` setting to the full path of the binary. The setting is read from your user settings only, so a workspace cannot point it at another executable.
+
+The setting takes priority over `PATH`. Reload the window after changing it. If the server cannot be found, the extension shows an error with a shortcut to the setting; syntax highlighting keeps working, but diagnostics and autocomplete will not.
 
 ## Contributing
 
