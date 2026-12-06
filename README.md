@@ -20,6 +20,7 @@ This directory contains the source code for the Trypillia language VS Code exten
 
 - **Syntax Highlighting**: TextMate grammar for `.try` files covering comments, strings with escape sequences, keywords, function names, numbers, and operators.
 - **Editing Support**: Line comments (`//`), bracket matching, and auto-closing and surrounding pairs for `{}`, `[]`, `()`, and `""`.
+- **Language Server Integration**: Connects to the Trypillia language server (`trypillia-lsp`) to provide semantic highlighting, autocompletion, signature help, and live error checking.
 
 ## Directory Structure
 
